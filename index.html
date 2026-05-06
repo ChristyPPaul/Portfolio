@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Creative Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    background: #0b0b0b;
+    color: #eaeaea;
+}
+
+/* HERO — FULLSCREEN FIRST FRAME */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0;
+}
+
+/* CONTENT HIERARCHY */
+.hero-content h1 {
+    font-size: 52px;
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+.role {
+    color: #a35002; /* refined orange, not too loud */
+    font-size: 16px;
+    margin: 15px 0 25px;
+    letter-spacing: 1px;
+}
+
+/* TAGLINE — VISUAL CONTRAST */
+.tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+p {
+    color: #aaa;
+}
+
+.section {
+    padding: 50px 8%;
+}
+
+h2 {
+    font-weight: 400;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #a35002; /* orange line */
+    padding-bottom: 10px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #111;
+    transition: 0.4s ease;
+}
+
+.card img {
+    width: 100%;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+}
+
+.overlay span {
+    font-size: 14px;
+    color: #fff;
+    letter-spacing: 0.5px;
+}
+
+.watch {
+    font-size: 12px;
+    color: #ff4d4d;
+}
+
+.card a {
+    text-decoration: none;
+}
+
+/* === CAROUSEL === */
+.carousel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* === TRACK (SCROLL SYSTEM) === */
+.carousel-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    padding: 40px 50%; /* THIS centers items */
+}
+
+.carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* === ITEMS === */
+.carousel-item {
+    flex: 0 0 260px;
+    height: 220px;
+    border-radius: 8px;
+
+    object-fit: contain; /* no cropping */
+    background: #111; /* fills empty space cleanly */
+
+    scroll-snap-align: center;
+
+    transform: scale(0.6);
+    opacity: 0.3;
+    transition: 0.4s ease;
+}
+
+/* CENTER */
+.carousel-item.active {
+    transform: scale(1.15);
+    opacity: 1;
+}
+
+/* NEAR */
+.carousel-item.near {
+    transform: scale(0.85);
+    opacity: 0.6;
+}
+
+/* NAV */
+.nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    font-size: 28px;
+    padding: 10px 15px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.nav.left { left: 0; }
+.nav.right { right: 0; }
+
+.nav:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+/* === NAV BUTTONS === */
+.nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.08);
+    border: none;
+    color: white;
+    font-size: 28px;
+    padding: 10px 16px;
+    cursor: pointer;
+    z-index: 10;
+    transition: 0.2s ease;
+}
+
+.nav.left { left: 0; }
+.nav.right { right: 0; }
+
+.nav:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+/* ARROWS */
+.nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    font-size: 28px;
+    padding: 10px 15px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.nav.left { left: 0; }
+.nav.right { right: 0; }
+
+.nav:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid #222;
+    color: #777;
+}
+
+.featured-film {
+  width: 70%;
+  margin: 0 auto; /* centers → creates 20% space on both sides */
+}
+
+.featured-film img {
+  width: 100%;
+  display: block;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+    <div class="hero-content">
+        <h1>CHRISTY PAUL</h1>
+        <p class="role">Creative Director & Screenwriter</p>
+        <p class="tagline">Stories that stay.</p>
+    </div>
+</header>
+
+<!-- FILM -->
+<section class="section">
+  <h2>Feature Film - MADHURAM JEEVAMRUTHABINDU (2025)</h2>
+  <p class="section-desc">
+    Creative contributor on Madhuram Jeevamruthabindu (2025), from early development to production.
+Engaged in ideation, screenplay refinement, and story development. Contributed to shaping the film’s narrative and creative direction.
+  </p>
+
+  <div class="grid">
+    <div class="card featured-film">
+      <img src="images/MJB.jpg">
+    </div>
+  </div>
+</section>
+
+<!-- DOPA -->
+<section class="section">
+<h2>TV Commercials / Theatrical Ads</h2>
+<p class="section-desc">
+    Selected TV and theatrical commercials - from concept to screenplay.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<a href="https://youtu.be/iTfPJcQVre8?si=fNX87KED3pDUkvg1" target="_blank">
+<img src="images/DOPA sheethal.jpg">
+<div class="overlay">
+<span class="watch">Click to Watch</span>
+</div>
+</a>
+</div>
+
+<div class="card">
+<a href="https://youtu.be/Q__rY_GyVsY?si=cmjzVwA435xORauj" target="_blank">
+<img src="images/DOPA boy and uncle.jpg">
+<div class="overlay">
+<span class="watch">Click to Watch</span>
+</div>
+</a>
+</div>
+
+<div class="card">
+<a href="https://youtu.be/c1kJuvxOwhg?si=qipkJYJxrgQBGkr9" target="_blank">
+<img src="images/DOPA James and doctor.jpg">
+<div class="overlay">
+<span class="watch">Click to Watch</span>
+</div>
+</a>
+</div>
+
+</div>
+</section>
+
+<!-- GOV ADS -->
+<section class="section">
+<h2>Kerala Govt  Health & Family Welfare </h2>
+<p class="section-desc">
+    TV and theatrical public awareness campaigns - from concept to screenplay
+</p>
+
+<div class="grid">
+
+<div class="card">
+<a href="https://youtu.be/a-1jjavJII8" target="_blank">
+<img src="images/simple but powerful.jpeg">
+<div class="overlay">
+<span class="watch">Click to Watch</span>
+</div>
+</a>
+</div>
+
+<div class="card">
+<a href="https://youtu.be/FKrNfVCULWc" target="_blank">
+<img src="images/perfect ok.jpeg">
+<div class="overlay">
+<span class="watch">Click to Watch</span>
+</div>
+</a>
+</div>
+
+<div class="card">
+<a href="https://youtu.be/llJILid7lMQ" target="_blank">
+<img src="images/WITH LOVE DOCTOR LABAN-min.jpg">
+<div class="overlay">
+<span class="watch">Click to Watch</span>
+</div>
+</a>
+</div>
+
+</div>
+</section>
+
+<!-- DOCUMENTARY -->
+<section class="section">
+<h2>Short Documentaries - Kerala Govt</h2>
+<p class="section-desc">
+    Creative Director - Kerala Govt documentaries on rebuilding flood-resilient health infrastructure after the 2018 floods.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<a href="https://youtu.be/Q-F_gJiToWc" target="_blank">
+<img src="images/the model of survival.jpeg">
+<div class="overlay">
+<span class="watch">Click to Watch</span>
+</div>
+</a>
+</div>
+
+<div class="card">
+<a href="https://youtu.be/xM6Pd_v-TBk" target="_blank">
+<img src="images/a story of survival.jpeg">
+<div class="overlay">
+<span class="watch">Click to Watch</span>
+</div>
+</a>
+</div>
+
+</div>
+</section>
+
+
+
+<!-- SOCIAL -->
+<section class="section">
+<h2>Social Media Campaigns</h2>
+<p class="section-desc">
+    Creative Direction.
+</p>
+
+<div class="carousel">
+
+<button class="nav left">&#10094;</button>
+
+<div class="carousel-track">
+
+<img src="images/aug_27_post.png" class="carousel-item">
+<img src="images/asthma.png" class="carousel-item">
+<img src="images/aug_1_lung_cancer_day-1.png" class="carousel-item">
+<img src="images/brain_tumor.png" class="carousel-item">
+<img src="images/edison_-_bitter_gourd.png" class="carousel-item">
+<img src="images/destress.png" class="carousel-item">
+<img src="images/haircure_-_population_day01__july11_.png" class="carousel-item">
+<img src="images/hourglass.png" class="carousel-item">
+<img src="images/nanmarg_-_aug1_lung_cancer.png" class="carousel-item">
+<img src="images/ttc-09.png" class="carousel-item">
+
+</div>
+
+<button class="nav right">&#10095;</button>
+
+</div>
+</section>
+
+<footer>
+<p>your@email.com</p>
+</footer>
+
+
+<script>
+const track = document.querySelector('.carousel-track');
+const items = Array.from(document.querySelectorAll('.carousel-item'));
+
+// 👉 find actual center item
+function updateCenter() {
+    const center = track.scrollLeft + track.clientWidth / 2;
+
+    let closest = null;
+    let minDist = Infinity;
+
+    items.forEach(item => {
+        const itemCenter = item.offsetLeft + item.offsetWidth / 2;
+        const dist = Math.abs(center - itemCenter);
+
+        item.classList.remove('active', 'near');
+
+        if (dist < minDist) {
+            minDist = dist;
+            closest = item;
+        }
+    });
+
+    if (closest) {
+        closest.classList.add('active');
+
+        const index = items.indexOf(closest);
+        if (items[index - 1]) items[index - 1].classList.add('near');
+        if (items[index + 1]) items[index + 1].classList.add('near');
+    }
+}
+
+// 👉 snap EXACT center on click (not random 300px)
+function scrollToCenter(direction) {
+    const active = document.querySelector('.carousel-item.active');
+    const index = items.indexOf(active);
+
+    let nextIndex = direction === 'right' ? index + 1 : index - 1;
+
+    if (nextIndex < 0) nextIndex = items.length - 1;
+    if (nextIndex >= items.length) nextIndex = 0;
+
+    const target = items[nextIndex];
+
+    track.scrollTo({
+        left: target.offsetLeft - track.clientWidth / 2 + target.offsetWidth / 2,
+        behavior: 'smooth'
+    });
+}
+
+// NAV
+document.querySelector('.nav.right').onclick = () => scrollToCenter('right');
+document.querySelector('.nav.left').onclick = () => scrollToCenter('left');
+
+// UPDATE
+track.addEventListener('scroll', updateCenter);
+
+// INIT (center first item properly)
+window.onload = () => {
+    const first = items[Math.floor(items.length / 2)];
+    track.scrollTo({
+        left: first.offsetLeft - track.clientWidth / 2 + first.offsetWidth / 2
+    });
+    updateCenter();
+};
+</script>
+
+
+</body>
+</html>
